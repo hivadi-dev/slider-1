@@ -1,0 +1,47 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+}
+
+#start-screen {
+    width: 100%;
+    height: 100vh;
+    background-image: url(image/bachground.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+#start-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: 1px solid rgba(6, 6, 6, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    position: fixed;
+    top: 50%;
+    left: 30%;
+    letter-spacing: 2px;
+
+    &:hover {
+        box-shadow: 0 0 10px 10px rgba(0, 0, 0, 0.656);
+        transform: translateY(-1px);
+
+    }
+}
+
+
+
+
+
+
+

@@ -1,0 +1,134 @@
+ * {
+     box-sizing: border-box
+ }
+
+ html,
+ body {
+     height: 100%
+ }
+
+ body {
+     background: #071021;
+     margin: 0;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-family: Tahoma, Arial, sans-serif;
+     color: #fff;
+     padding: 20px;
+ }
+
+ .slider {
+     width: 900px;
+     max-width: 95vw;
+     height: 520px;
+     max-height: 80vh;
+     perspective: 1400px;
+     position: relative;
+ }
+
+ .slides {
+     width: 100%;
+     height: 100%;
+     position: relative;
+     transform-style: preserve-3d;
+ }
+
+ .slide {
+     position: absolute;
+     inset: 0;
+     border-radius: 18px;
+     background-size: cover;
+     background-position: center;
+     box-shadow: 0 20px 40px rgba(2, 6, 23, 0.7);
+     transition: transform .8s cubic-bezier(.2, .9, .3, 1), opacity .6s ease, filter .6s ease;
+     transform-origin: center center;
+     opacity: 0;
+     pointer-events: none;
+     /* non-active slides shouldn't capture pointer */
+     will-change: transform, opacity;
+ }
+
+ /* visible states */
+ .slide.current {
+     transform: translateZ(180px) scale(1.03) rotateY(0deg) translateX(0);
+     opacity: 1;
+     z-index: 3;
+     pointer-events: auto;
+     filter: none;
+ }
+
+ .slide.next {
+     transform: rotateY(-45deg) translateX(220px) translateZ(0);
+     opacity: .75;
+     z-index: 2;
+     filter: blur(0.6px) saturate(.95);
+ }
+
+ .slide.prev {
+     transform: rotateY(45deg) translateX(-220px) translateZ(0);
+     opacity: .75;
+     z-index: 2;
+     filter: blur(0.6px) saturate(.95);
+ }
+
+ /* hidden off-screen slides */
+ .slide.hidden {
+     transform: translateZ(-200px) scale(.95);
+     opacity: 0;
+     z-index: 1;
+     pointer-events: none;
+ }
+
+ /* buttons */
+ .btn {
+     position: absolute;
+     top: 50%;
+     transform: translateY(-50%);
+     background: rgba(255, 255, 255, 0.06);
+     border-radius: 10px;
+     width: 48px;
+     height: 48px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 26px;
+     cursor: pointer;
+     user-select: none;
+     transition: background .2s ease, transform .12s ease;
+     backdrop-filter: blur(4px);
+     z-index: 10;
+ }
+
+ .btn:active {
+     transform: translateY(-50%) scale(.96)
+ }
+
+ .btn:hover {
+     background: rgba(255, 255, 255, 0.1)
+ }
+
+ #prev {
+     left: 12px
+ }
+
+ #next {
+     right: 12px
+ }
+
+ @media (max-width:600px) {
+     .btn {
+         width: 42px;
+         height: 42px;
+         font-size: 22px
+     }
+ }
+
+ /* tiny caption to show index */
+ .counter {
+     position: absolute;
+     left: 12px;
+     bottom: 12px;
+     font-size: 13px;
+     opacity: .8
+ }
